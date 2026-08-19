@@ -34,7 +34,7 @@ bun --version
 #### 3) Клонируйте репозиторий
 
 ```bash
-git clone https://github.com/Stephanzion/YandexMusicBetaMod.git
+git clone https://github.com/Asisstant335/YandexMusicBetaMod.git
 cd YandexMusicBetaMod
 ```
 

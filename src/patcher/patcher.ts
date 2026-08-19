@@ -141,7 +141,7 @@ export async function processBuild(build: AppBuild) {
   packageJsonContents.dependencies = packageJsonContents.dependencies || {};
   packageJsonContents.devDependencies = packageJsonContents.devDependencies || {};
 
-  const bannedDependencies = ["@yandex-chats/signer"];
+  const bannedDependencies = ["@yandex-chats/signer", "@yandex-music-int/electron-certificate-verification"];
   packageJsonContents.dependencies = Object.fromEntries(
     Object.entries(packageJsonContents.dependencies).filter(([key]) => !bannedDependencies.includes(key)),
   );
@@ -149,7 +149,7 @@ export async function processBuild(build: AppBuild) {
     Object.entries(packageJsonContents.devDependencies).filter(([key]) => !bannedDependencies.includes(key)),
   );
   packageJsonContents.name = "YandexMusicMod";
-  packageJsonContents.author = "Stephanzion [github.com/Stephanzion]";
+  packageJsonContents.author = "Asisstant335 [github.com/Asisstant335]";
   packageJsonContents.build = {
     appId: "ru.yandex.desktop.music.mod",
     productName: "Яндекс Музыка",
@@ -298,6 +298,22 @@ export async function processBuild(build: AppBuild) {
   } else {
     logProgress(`❌ "window.once("ready-to-show", () => {" is not found in index.js`);
     return;
+  }
+
+  // Отключить приватный пакет Яндекса
+  if (/require\(['"]@yandex-music-int\/electron-certificate-verification['"]\)/g.test(indexJsContents)) {
+    indexJsContents = indexJsContents.replace(
+      /require\(['"]@yandex-music-int\/electron-certificate-verification['"]\)/g,
+      "({})",
+    );
+  } else {
+    logProgress(`⚠️  @yandex-music-int/electron-certificate-verification require not found in index.js`);
+  }
+
+  if (/await setupCertificateVerification\(\{ updater \}\);/g.test(indexJsContents)) {
+    indexJsContents = indexJsContents.replace(/await setupCertificateVerification\(\{ updater \}\);/g, "");
+  } else {
+    logProgress(`⚠️  "await setupCertificateVerification({ updater });" not found in index.js`);
   }
 
   // Отключить аналитику

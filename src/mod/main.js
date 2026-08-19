@@ -84,7 +84,7 @@ electron.ipcMain.handle("yandexMusicMod.selectDownloadFolder", async (_ev) => {
 // window API - открытие папки для загрузки треков
 electron.ipcMain.handle("yandexMusicMod.openFolder", async (_ev, folderPath) => {
   try {
-    await electron.openPath(folderPath);
+    await electron.shell.openPath(folderPath);
     return { success: true };
   } catch (error) {
     console.error("Failed to open folder:", error);
@@ -257,7 +257,7 @@ electron.ipcMain.handle(
 );
 
 // window API - открытие папки для загрузки треков
-electron.ipcMain.on("yandexMusicMod.openDownloadDirectory", (_ev) => {
+electron.ipcMain.on("yandexMusicMod.openDownloadDirectory", async (_ev) => {
   let saveFolder;
   if (process.platform === "win32") {
     saveFolder = process.env.USERPROFILE + "\\YandexMod Download";
@@ -276,7 +276,7 @@ electron.ipcMain.on("yandexMusicMod.openDownloadDirectory", (_ev) => {
     }
   }
 
-  await electron.openPath(saveFolder)
+  await electron.shell.openPath(saveFolder)
 });
 
 // window API - универсальный axios запрос

@@ -4,7 +4,7 @@
 
 ![cover](https://github.com/user-attachments/assets/be3a2e17-e7ef-4493-b42f-1dc97682e114)
 
-[![Последний релиз](https://img.shields.io/github/downloads/Stephanzion/YandexMusicBetaMod/total?style=flat&label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C)](https://github.com/Stephanzion/YandexMusicBetaMod/releases/latest)
+[![Последний релиз](https://img.shields.io/github/downloads/Asisstant335/YandexMusicBetaMod/total?style=flat&label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C)](https://github.com/Asisstant335/YandexMusicBetaMod/releases/latest)
 
 > [!WARNING]
 > Яндекс начал вешать плашку "Уязвимость в приложении" или "Промокод Upgrade" и вставлять рекламу в треки для некоторых аккаунтов, которые пользуются обходами плюса. Эта проблема решается модом.
@@ -38,11 +38,9 @@
 
 # 💻 Как установить и пользоваться:
 
-1. [Просто скачать последнюю версию](https://github.com/Stephanzion/YandexMusicBetaMod/releases/latest) и установить её
+1. [Просто скачать последнюю версию](https://github.com/Asisstant335/YandexMusicBetaMod/releases/latest) и установить её
 2. ... Готово! Мод можно использовать параллельно с обычной Яндекс Музыкой.
 
 ## 🧩 Гайд для добавления своих модов
 
 Прочитайте туториал в котором вкратце описана логика работы патчера и описаны примеры добавления новых модов: [📘 MODDING_GUIDE.md](./MODDING_GUIDE.md)
-
-[![ds](https://github.com/user-attachments/assets/31ea9ce3-b604-4548-91cf-1bf98d2bdd93)](https://discord.gg/4nK7nk2sY8)

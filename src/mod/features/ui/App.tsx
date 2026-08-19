@@ -25,17 +25,17 @@ import { NewYearSnowfall, NewYearSnowfallAnimation } from "@ui/components/snowfa
 import { Button } from "./components/ui/button";
 
 import logo from "@ui/assets/logo.webp?inline";
-import discordBg from "@ui/assets/discord-bg.png?inline";
-import boostyBg from "@ui/assets/boosty-bg.png?inline";
+// import discordBg from "@ui/assets/discord-bg.png?inline";
+// import boostyBg from "@ui/assets/boosty-bg.png?inline";
 
 import { FaDiscord, FaGithub } from "react-icons/fa";
 import { SiBoosty } from "react-icons/si";
 import { RxUpdate } from "react-icons/rx";
 
 const IS_DEV = false;
-const DISCORD_INVITE_URL = "https://discord.gg/4nK7nk2sY8";
-const BOOSTY_URL = "https://boosty.to/yandexmusic";
-const GITHUB_REPO_URL = "https://github.com/Stephanzion/YandexMusicBetaMod/";
+// const DISCORD_INVITE_URL = "https://discord.gg/4nK7nk2sY8";
+// const BOOSTY_URL = "https://boosty.to/yandexmusic";
+const GITHUB_REPO_URL = "https://github.com/Asisstant335/YandexMusicBetaMod/";
 
 export default function App() {
   const [mountNode, setMountNode] = useState<HTMLDivElement | null>(null);
@@ -46,7 +46,7 @@ export default function App() {
     queryKey: ["appMeta"],
     queryFn: async () => {
       const data = await fetch(
-        "https://raw.githubusercontent.com/Stephanzion/YandexMusicBetaMod/refs/heads/master/.meta/meta.json",
+        "https://raw.githubusercontent.com/Asisstant335/YandexMusicBetaMod/refs/heads/master/.meta/meta.json",
       );
       if (data.status !== 200) {
         throw new Error("Failed to fetch app meta");
@@ -155,6 +155,7 @@ export default function App() {
             </div>
 
             <div className="flex items-center gap-2">
+              { /*
               <Tooltip>
                 <TooltipTrigger>
                   <Button
@@ -169,6 +170,7 @@ export default function App() {
                   <p>Discord сервер</p>
                 </TooltipContent>
               </Tooltip>
+              */ }
 
               <Tooltip>
                 <TooltipTrigger>
@@ -230,6 +232,7 @@ export default function App() {
               </>
             )}
 
+            {/*
             <div className="flex flex-col gap-4 justify-center items-center m-6 ">
               <div
                 className="py-3 px-2 w-full flex flex-row justify-center items-center gap-4 border-violet-400 border-1 rounded-xl hover:scale-105 transition-all cursor-pointer opacity-90 dark:opacity-100"
@@ -248,7 +251,7 @@ export default function App() {
                 </div>
               </div>
 
-              {/* <div
+              { <div
                 className="py-3 px-6 w-full flex flex-row justify-center items-center gap-4 border-amber-500 border-1 rounded-xl hover:scale-105 transition-all cursor-pointer opacity-90 dark:opacity-100"
                 style={{
                   backgroundImage: `url(${boostyBg})`,
@@ -263,8 +266,9 @@ export default function App() {
                   <span className="text-white text-lg font-semibold">Поддержать на boosty</span>
                   <span className="text-white/80 text-sm mt-[-3px]">Ранний доступ к обновлениям и роль в Discord</span>
                 </div>
-              </div> */}
+              </div>
             </div>
+            */}
           </ScrollArea>
 
           <div className="m-4 flex flex-row">

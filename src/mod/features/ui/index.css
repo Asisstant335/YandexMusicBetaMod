@@ -129,6 +129,10 @@ div[data-test-id="LIKES_HISTORY_COVERS"] {
   display: none;
 }
 
+img[class*="AiBadge_glow__"] {
+    max-width: none;
+}
+
 [data-sonner-toaster] [data-description] {
   color: var(--muted-foreground) !important;
 }
