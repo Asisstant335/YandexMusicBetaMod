@@ -6,6 +6,10 @@ initFetchInterceptor();
 // Инициализация мода на разблокировку плюса
 import "./features/plus-unlocker";
 
+// Подмена встроенных текстов песен через LRCLIB
+import { initLyrics } from "./features/lyrics";
+initLyrics();
+
 // Инициализация интерфейса мода
 import "./features/ui/index";
 
