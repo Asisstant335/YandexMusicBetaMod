@@ -10,6 +10,10 @@ import "./features/plus-unlocker";
 import { initLyrics } from "./features/lyrics";
 initLyrics();
 
+// Подмена зацензуренных треков по выбору пользователя
+import { initCensorBypass } from "./features/censor-bypass";
+initCensorBypass();
+
 // Инициализация интерфейса мода
 import "./features/ui/index";
 
