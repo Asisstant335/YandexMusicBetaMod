@@ -173,6 +173,8 @@ function closeContextMenu(): void {
 
 function replaceMenuLabel(item: HTMLElement, text: string): void {
   const label = item.querySelector<HTMLElement>("span") || item;
+  if (label.textContent?.trim() === text) return;
+
   const icon = label.querySelector("svg");
   while (label.firstChild) label.removeChild(label.firstChild);
   if (icon) label.appendChild(icon);
@@ -183,11 +185,15 @@ function setMenuIcon(item: HTMLElement, replaced: boolean): void {
   const svg = item.querySelector<SVGElement>("svg");
   if (!svg) return;
 
-  const use = svg.querySelector<SVGUseElement>("use") || document.createElementNS("http://www.w3.org/2000/svg", "use");
+  const icon = `/icons/sprite.svg#${replaced ? "close" : "edit"}_xxs`;
+  const currentUse = svg.querySelector<SVGUseElement>("use");
+  const currentIcon = currentUse?.getAttribute("href") || currentUse?.getAttribute("xlink:href");
+  if (currentUse && currentIcon === icon && svg.childNodes.length === 1) return;
+
+  const use = currentUse || document.createElementNS("http://www.w3.org/2000/svg", "use");
   while (svg.firstChild) svg.removeChild(svg.firstChild);
   svg.appendChild(use);
 
-  const icon = `/icons/sprite.svg#${replaced ? "close" : "edit"}_xxs`;
   use.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", icon);
   use.setAttribute("href", icon);
 }
@@ -240,22 +246,26 @@ function addBadge(target: Element, trackId: string): void {
   badge.setAttribute("data-censor-bypass-badge", trackId);
   badge.setAttribute("aria-label", "Версия без цензуры");
   badge.title = "Версия без цензуры";
-  badge.textContent = "✓";
   badge.style.cssText = [
     "display:inline-flex",
     "align-items:center",
     "justify-content:center",
-    "width:16px",
-    "height:16px",
+    "width:18px",
+    "height:18px",
     "margin-left:6px",
-    "border-radius:50%",
-    "font-size:11px",
-    "font-weight:700",
     "line-height:1",
-    "color:var(--ym-controls-color-primary-text-enabled_variant,#fff)",
-    "background:var(--ym-controls-color-primary-default-enabled,#ffdb4d)",
     "vertical-align:middle",
   ].join(";");
+
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  icon.setAttribute("width", "18");
+  icon.setAttribute("height", "18");
+  icon.setAttribute("aria-hidden", "true");
+  use.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "/icons/sprite.svg#edit_xxs");
+  use.setAttribute("href", "/icons/sprite.svg#edit_xxs");
+  icon.appendChild(use);
+  badge.appendChild(icon);
   target.appendChild(badge);
 }
 
